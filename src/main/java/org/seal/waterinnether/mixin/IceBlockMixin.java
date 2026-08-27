@@ -7,13 +7,13 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(IceBlock.class)
 public class IceBlockMixin {
-    @ModifyExpressionValue(method = "playerDestroy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/dimension/Dimension;isUltraWarm()Z"))
-    private boolean modifyExpressionValue_playerDestroy_isUltraWarm(boolean original) {
+    @ModifyExpressionValue(method = "playerDestroy", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/dimension/DimensionType;ultraWarm()Z"))
+    private boolean modifyExpressionValue_playerDestroy_ultraWarm(boolean original) {
         return false;
     }
 
-    @ModifyExpressionValue(method = "melt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/dimension/Dimension;isUltraWarm()Z"))
-    private boolean modifyExpressionValue_melt_isUltraWarm(boolean original) {
+    @ModifyExpressionValue(method = "melt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/dimension/DimensionType;ultraWarm()Z"))
+    private boolean modifyExpressionValue_melt_ultraWarm(boolean original) {
         return false;
     }
 }

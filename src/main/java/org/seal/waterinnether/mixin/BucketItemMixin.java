@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(BucketItem.class)
 public class BucketItemMixin {
-    @ModifyExpressionValue(method = "emptyBucket", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/dimension/Dimension;isUltraWarm()Z"))
-    private boolean modifyExpressionValue_emptyBucket_isUtraWarm(boolean original) {
+    @ModifyExpressionValue(method = "emptyBucket", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/dimension/DimensionType;ultraWarm()Z"))
+    private boolean modifyExpressionValue_emptyBucket_ultraWarm(boolean original) {
         return false;
     }
 }
