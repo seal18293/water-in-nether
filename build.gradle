@@ -26,14 +26,16 @@ dependencies {
 }
 
 processResources {
-    def version = project.version
-    inputs.property "version", version
+    var properties = [
+            "version"                : version,
+            "mod_id"                 : mod_id,
+            "minecraft_version_range": minecraft_version_range,
+            "java_version_range"     : java_version_range
+    ]
 
+    inputs.properties properties
     filesMatching("fabric.mod.json") {
-        expand "version": version,
-                "mod_id": mod_id,
-                "minecraft_version_range": minecraft_version_range,
-                "java_version_range": java_version_range
+        expand properties
     }
 }
 
