@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"name": "Water In Nether",
+	"description": "Makes water not evaporate in the nether",
+	"contact": {
+		"homepage": "https://modrinth.com/mod/water-in-nether",
+		"issues": "https://github.com/seal18293/water-in-nether/issues"
+	},
+	"license": "LGPL-3.0-only",
+	"environment": "*",
+	"mixins": [
+		"${mod_id}.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "${minecraft_version_range}",
+		"java": "${java_version_range}"
+	}
+}
